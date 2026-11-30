@@ -4,9 +4,9 @@ using Avalonia.Markup.Xaml;
 
 namespace TWApp.Views;
 
-public partial class LevelsPageView : UserControl
+public partial class LessonsPageView : UserControl
 {
-    public LevelsPageView()
+    public LessonsPageView()
     {
         InitializeComponent();
     }

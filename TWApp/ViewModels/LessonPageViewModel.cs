@@ -10,11 +10,11 @@ public partial class LessonPageViewModel : ViewModelBase
     private NavigationService Navigation => NavigationService.Instance;
 
     [ObservableProperty]
-    private LevelModel _current = LevelsNavigationService.Instance.CurrentLevel;
+    private LevelModel _current = LessonsNavigationService.Instance.CurrentLevel;
 
     [RelayCommand]
     public void ToLessons()
     {
-        Navigation.NavigateTo<LevelsPageViewModel>();
+        Navigation.NavigateTo<LessonsPageViewModel>();
     }
 }

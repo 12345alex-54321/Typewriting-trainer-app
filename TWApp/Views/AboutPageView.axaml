@@ -2,43 +2,42 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
              xmlns:vm="using:TWApp.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
              x:DataType="vm:AboutPageViewModel"
              x:Class="TWApp.Views.AboutPageView">
 
-          <Viewbox Stretch="Uniform">
+    <Grid RowDefinitions="Auto, *" 
+          Margin="16"
+          Container.Name="AboutContainer"
+          Container.Sizing="WidthAndHeight">
 
-            <RelativePanel
-              Width="800"
-              Height="450">
+        <Grid.Styles>
+          
+            <ContainerQuery Name="AboutContainer" Query="max-width: 250, max-height: 200">
+                <Style Selector="md|MarkdownScrollViewer#TextABout">
+                    <Setter Property="IsVisible" Value="False" />
+                </Style>
+            </ContainerQuery>
+        </Grid.Styles>
 
-              <Button
-                Name="BackButton"
-                Width="120"
-                Height="30"
+        <Button Name="BackButton"
+                Grid.Row="0"
+                HorizontalAlignment="Left"
+                MinWidth="120"
+                Height="40"
+                Margin="0,0,0,16"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
                 Content="&#x2190; Назад"
-                RenderTransform="scale(0.8)" 
-                RenderTransformOrigin="0%,0%" 
-                RelativePanel.AlignLeftWithPanel="True"
-                RelativePanel.AlignTopWithPanel="True"
-                Margin="15, 15, 15, 15"
-                Command="{Binding ToHomePageCommand}">
-              </Button>
-              
-              <md:MarkdownScrollViewer 
-                Name="TextABout"
-                Margin="16" 
-                RenderTransform="scale(0.8)" 
-                RenderTransformOrigin="0%,0%" 
-                Source="avares://TWApp/Assets/AboutProject.md"
-                RelativePanel.AlignHorizontalCenterWithPanel="True"
-                RelativePanel.Below="BackButton">
-                
-              </md:MarkdownScrollViewer>
-              
-            </RelativePanel>
+                Command="{Binding ToHomePageCommand}" />
 
-          </Viewbox>
+        <md:MarkdownScrollViewer Name="TextABout"
+                                 Grid.Row="1"
+                                 MaxWidth="900"
+                                 HorizontalAlignment="Stretch"
+                                 Source="avares://TWApp/Assets/AboutProject.md" />
+
+    </Grid>
 </UserControl>

@@ -54,7 +54,6 @@ public class SettingsService
         if (File.Exists(_filepath))
         {
             string json = File.ReadAllText(_filepath, System.Text.Encoding.UTF8);
-            Console.WriteLine(json);
 
             if (!string.IsNullOrWhiteSpace(json))
             {

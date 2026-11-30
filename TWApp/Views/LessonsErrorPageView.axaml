@@ -5,53 +5,57 @@
              xmlns:vm="using:TWApp.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="vm:LessonsErrorPageViewModel"
-             x:Class="TWApp.Views.LessonsErrorPageView"
-             >
-  <Viewbox Stretch="Uniform">
+             x:Class="TWApp.Views.LessonsErrorPageView">
 
-    <RelativePanel
-      Width="800"
-      Height="600">
+    <Grid RowDefinitions="Auto, *, Auto"
+          MaxWidth="900"
+          HorizontalAlignment="Stretch"
+          Margin="20"
+          Container.Name="ErrorContainer"
+          Container.Sizing="WidthAndHeight">
 
-      <TextBlock
-        Name="ErrorText"
-        Width="400"
-        Height="100"
-        RelativePanel.AlignHorizontalCenterWithPanel="True"
-        RelativePanel.AlignTopWithPanel="True"
-        RenderTransform="scale(0.8)" 
-        RenderTransformOrigin="0%,0%" 
-        Text="{Binding Error, StringFormat={}{0} Логи ошибки:}"
-        Margin="15, 15, 15, 15"
-        >
-      </TextBlock>
+        <Grid.Styles>
+            <ContainerQuery Name="ErrorContainer" Query="max-width: 240, max-height: 200">
+                <Style Selector="TextBlock#ErrorText, Border#LogsBorder">
+                    <Setter Property="IsVisible" Value="False" />
+                </Style>
+            </ContainerQuery>
+        </Grid.Styles>
 
-      <ScrollViewer
-        Name="Logs"
-        Width="600"
-        Height="300"
-        RelativePanel.AlignHorizontalCenterWithPanel="True"
-        RelativePanel.Below="ErrorText"
-        RenderTransform="scale(0.8)" 
-        RenderTransformOrigin="0%,0%" 
-        Content="{Binding Logs}"
-        Margin="10, 10, 10, 10">
-      </ScrollViewer>
+        <TextBlock Name="ErrorText"
+                   Grid.Row="0"
+                   Text="{Binding Error, StringFormat={}{0} Логи ошибки:}"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   Margin="0,0,0,16" />
 
-      <Button
-        Name="FromErrorToMenuButton"
-        Width="200"
-        Height="50"
-        RelativePanel.AlignHorizontalCenterWithPanel="True"
-        RelativePanel.Below="Logs"
-        RenderTransform="scale(0.8)" 
-        RenderTransformOrigin="0%,0%" 
-        Content="Назад в меню"
-        Margin="10, 10, 10, 10"
-        Command="{Binding OpeHomePageCommand}">
-      </Button>
+        <Border Name="LogsBorder"
+                Grid.Row="1"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12">
+            <ScrollViewer Name="Logs"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto">
+                <TextBlock Text="{Binding Logs}"
+                           FontFamily="Consolas, 'Courier New', monospace"
+                           TextWrapping="Wrap" />
+            </ScrollViewer>
+        </Border>
 
-    </RelativePanel>
+        <Button Name="FromErrorToMenuButton"
+                Grid.Row="2"
+                MinWidth="200"
+                Height="48"
+                Margin="0,16,0,0"
+                HorizontalAlignment="Center"
+                VerticalContentAlignment="Center"
+                HorizontalContentAlignment="Center"
+                Content="Назад в меню"
+                Command="{Binding OpeHomePageCommand}" />
 
-  </Viewbox>
+    </Grid>
 </UserControl>

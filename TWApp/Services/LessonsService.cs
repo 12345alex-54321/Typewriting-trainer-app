@@ -12,7 +12,7 @@ using TWApp.ViewModels;
 
 namespace TWApp.Services;
 
-public class LevelsNavigationService : ObservableObject
+public class LessonsNavigationService : ObservableObject
 {
     private readonly Uri _levelsRuUri = new("avares://TWApp/Assets/Lessons_RU.json");
     private readonly Uri _levelsEnUri = new("avares://TWApp/Assets/Lessons_EN.json");
@@ -27,14 +27,14 @@ public class LevelsNavigationService : ObservableObject
         PropertyNameCaseInsensitive = true 
     };
 
-    private static readonly Lazy<LevelsNavigationService> _instance = new(() => new LevelsNavigationService());
-    public static LevelsNavigationService Instance => _instance.Value;
+    private static readonly Lazy<LessonsNavigationService> _instance = new(() => new LessonsNavigationService());
+    public static LessonsNavigationService Instance => _instance.Value;
 
     public ObservableCollection<LevelModel> Levels {get; } = new();
 
     public LevelModel CurrentLevel{get; set;} = new();
 
-    private LevelsNavigationService()
+    private LessonsNavigationService()
     {
         SettingsService.Instance.Load();
         Load();
@@ -65,7 +65,6 @@ public class LevelsNavigationService : ObservableObject
                     _levelsUri = _levelsEnUri;
                     break;
                 default:
-                    Debug.WriteLine("Выбран неизвестный язык");
                     ErrorText = "Выбран неизвестный язык/Unknown language";
                     _levelsUri = _levelsEnUri;
                     break;
@@ -95,7 +94,7 @@ public class LevelsNavigationService : ObservableObject
                 }
                 catch(Exception exxx)
                 {
-                    ErrorText = $"Ошибка при добавлении уровней/Levels loading error";
+                    ErrorText = $"Ошибка при добавлении уровней/Lessons loading error";
                     ErrorLogs = exxx.ToString();
                     return;
                 }

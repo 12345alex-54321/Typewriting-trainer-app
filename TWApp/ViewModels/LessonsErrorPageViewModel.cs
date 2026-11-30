@@ -9,10 +9,10 @@ public partial class LessonsErrorPageViewModel : ViewModelBase
     private NavigationService Navigation => NavigationService.Instance;
 
     [ObservableProperty]
-    private string _error = LevelsNavigationService.Instance.ErrorText;
+    private string _error = LessonsNavigationService.Instance.ErrorText;
 
     [ObservableProperty]
-    private string _logs = LevelsNavigationService.Instance.ErrorLogs;
+    private string _logs = LessonsNavigationService.Instance.ErrorLogs;
 
     [RelayCommand]
     public void OpeHomePage()

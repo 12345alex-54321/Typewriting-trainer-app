@@ -8,80 +8,71 @@
              x:Class="TWApp.Views.HomePageView">
 
     <UserControl.Styles>
-
+        <Style Selector="Button.MainMenuButton">
+            <Setter Property="Height" Value="56" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
     </UserControl.Styles>
 
-    <Viewbox Stretch="Uniform">
+    <Grid RowDefinitions="*, Auto, *" Margin="20">
 
-        <RelativePanel
-            Width="900"
-            Height="550">
+        <StackPanel Grid.Row="1"
+                    Spacing="32"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
 
-            <TextBlock
-                FontFamily="Consolas, Courier New, Monospace"
-                xml:space="preserve"
-                TextWrapping="NoWrap"
-                HorizontalAlignment="Left"
-                Name="MenuTitle"
-                Width="800"
-                Height="150"
-                Margin="10, 10, 10, 10"
-                >
-                <TextBlock.Text>
-                <![CDATA[
-                 _______           _               _______        _                  
-                |__   __|         (_)             |__   __|      (_)                 
-                    | |_   _ _ __  _ _ __   __ _     | |_ __ __ _ _ _ __   ___ _ __  
-                    | | | | | '_ \| | '_ \ / _` |    | | '__/ _` | | '_ \ / _ \ '__| 
-                    | | |_| | |_) | | | | | (_| |    | | | | (_| | | | | |  __/ |    
-                    |_|\__, | .__/|_|_| |_|\__, |    |_|_|  \__,_|_|_| |_|\___|_|    
-                        __/ | |             __/ |                                    
-                       |___/|_|            |___/                                     ]]>
-                </TextBlock.Text>
-            </TextBlock>
+            <!-- 1. Исправленный блок ASCII-арта -->
+            <Viewbox Stretch="Uniform"
+                     StretchDirection="DownOnly"
+                     MaxWidth="750"
+                     HorizontalAlignment="Center">
+                <TextBlock Name="MenuTitle"
+                           FontFamily="Consolas, Courier New, Monospace"
+                           FontSize="15"
+                           xml:space="preserve"
+                           TextWrapping="NoWrap">
+                    <TextBlock.Text>
+<![CDATA[
+ _______           _               _______        _                  
+|__   __|         (_)             |__   __|      (_)                 
+    | |_   _ _ __  _ _ __   __ _     | |_ __ __ _ _ _ __   ___ _ __  
+    | | | | | '_ \| | '_ \ / _` |    | | '__/ _` | | '_ \ / _ \ '__| 
+    | | |_| | |_) | | | | | (_| |    | | | | (_| | | | | |  __/ |    
+    |_|\__, | .__/|_|_| |_|\__, |    |_|_|  \__,_|_|_| |_|\___|_|    
+        __/ | |             __/ |                                    
+       |___/|_|            |___/                                     ]]>
+                    </TextBlock.Text>
+                </TextBlock>
+            </Viewbox>
 
-            <Button 
-                Name="ToLessons"
-                Classes="MainMenuButton"
-                Width="200"
-                Height="100"
-                RelativePanel.AlignHorizontalCenterWithPanel="True"
-                RelativePanel.Below="MenuTitle"
-                Margin="10, 10, 10, 10"
-                VerticalContentAlignment="Center"
-                HorizontalContentAlignment="Center"
-                Command="{Binding OpenLessonsCommand}">
-                Приступить к занятиям
-            </Button>
+            <!-- 2. Блок кнопок -->
+            <StackPanel Spacing="12"
+                        Width="260"
+                        HorizontalAlignment="Center">
 
-            <Button
-                Name="Settings"
-                Classes="MainMenuButton"
-                Width="200"
-                Height="100"
-                RelativePanel.Below="ToLessons"
-                RelativePanel.AlignHorizontalCenterWithPanel="True"
-                Margin="10, 10, 10, 10"
-                VerticalContentAlignment="Center"
-                HorizontalContentAlignment="Center"
-                Command="{Binding OpenSettingsCommand}">
-                Настройки
-            </Button>
+                <Button Name="ToLessons"
+                        Classes="MainMenuButton"
+                        Command="{Binding OpenLessonsCommand}">
+                    Приступить к занятиям
+                </Button>
 
-            <Button
-                Name="About"
-                Classes="MainMenuButton"
-                Width="200"
-                Height="100"
-                RelativePanel.Below="Settings"
-                RelativePanel.AlignHorizontalCenterWithPanel="True"
-                VerticalContentAlignment="Center"
-                HorizontalContentAlignment="Center"
-                Margin="10, 10, 10, 10"
-                Command="{Binding OpenAboutCommand}">
-                О Проекте
-            </Button>
+                <Button Name="Settings"
+                        Classes="MainMenuButton"
+                        Command="{Binding OpenSettingsCommand}">
+                    Настройки
+                </Button>
 
-        </RelativePanel>
-    </Viewbox>  
+                <Button Name="About"
+                        Classes="MainMenuButton"
+                        Command="{Binding OpenAboutCommand}">
+                    О Проекте
+                </Button>
+
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+
 </UserControl>

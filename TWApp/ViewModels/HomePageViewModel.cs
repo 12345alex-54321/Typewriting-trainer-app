@@ -19,9 +19,9 @@ public partial class HomePageViewModel : ViewModelBase
     [RelayCommand]
     public void OpenLessons() 
     {
-        Navigation.NavigateTo<LevelsPageViewModel>();
+        Navigation.NavigateTo<LessonsPageViewModel>();
 
-        if(LevelsNavigationService.Instance.HasErrorWhileDeserialize)
+        if(LessonsNavigationService.Instance.HasErrorWhileDeserialize)
         {
             Navigation.NavigateTo<LessonsErrorPageViewModel>();
         }

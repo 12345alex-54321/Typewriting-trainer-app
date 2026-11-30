@@ -4,16 +4,16 @@ using TWApp.Services;
 
 namespace TWApp.ViewModels;
 
-public partial class LevelsPageViewModel : ViewModelBase
+public partial class LessonsPageViewModel : ViewModelBase
 {
     public NavigationService Navigation => NavigationService.Instance;
 
-    public LevelsNavigationService Service => LevelsNavigationService.Instance;
+    public LessonsNavigationService Service => LessonsNavigationService.Instance;
 
     [RelayCommand]
     public void SelectItem(int number)
     {
-        if(number > 0 && number < Service.Levels.Count)
+        if(number >= 0 && number < Service.Levels.Count)
         {
             Service.CurrentLevel = Service.Levels[number];
             Navigation.NavigateTo<LessonPageViewModel>(); 
